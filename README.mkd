@@ -1,0 +1,53 @@
+# Cron Server (Proxmox)
+
+Scripts simples para habilitar e desabilitar uma tarefa de desligamento automático via `crontab`.
+
+## O que este projeto faz
+
+- `ligar-cron.sh`: adiciona (sem duplicar) o job diário de desligamento às **22:00**:
+  - `0 22 * * * /sbin/shutdown -h now`
+- `desligar-cron.sh`: remove esse job do `crontab`.
+
+## Arquivos
+
+- `ligar-cron.sh`
+- `desligar-cron.sh`
+
+## Pré-requisitos
+
+- Linux (ex.: Proxmox host)
+- `bash`
+- `cron`/`crontab` disponível
+- Permissão para executar `shutdown` (normalmente root)
+
+## Como usar
+
+No diretório do projeto:
+
+```bash
+chmod +x ligar-cron.sh desligar-cron.sh
+```
+
+### Habilitar cron de desligamento às 22h
+
+```bash
+./ligar-cron.sh
+```
+
+### Desabilitar cron de desligamento às 22h
+
+```bash
+./desligar-cron.sh
+```
+
+## Verificar agenda atual
+
+```bash
+crontab -l
+```
+
+## Observações
+
+- O horário segue o fuso/configuração de hora do servidor.
+- O script de ativação usa `sort -u` para evitar linhas duplicadas no `crontab`.
+- Se quiser outro horário, edite a expressão cron no arquivo `ligar-cron.sh`.
